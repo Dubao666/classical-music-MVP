@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Classical Music MVP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎵 Classical Music MVP</h1>
+    <p class="subtitle">Tracking · Understanding · Exploring Classical Music</p>
+
+    <!-- Daily Museum -->
+    <div class="card daily-museum">
+        <h2>🏛️ Daily Museum</h2>
+        <p class="museum-subtitle">A daily curated classical music experience</p>
+
+        <div class="museum-content">
+            <h3>
+                Symphony No. 5 in B-Flat Major, Op. 100  
+                <br>
+                <span class="movement">II. Allegro marcato</span>
+            </h3>
+
+            <p class="composer">Sergei Prokofiev</p>
+
+            <a 
+                class="listen-link" 
+                href="https://www.youtube.com/watch?v=SGXimgmLr0M&list=OLAK5uy_n5ioUD_p7soTaeO0cTCLdwKfx22Z9aZlM&index=2" 
+                target="_blank"
+            >
+                ▶ Listen on YouTube
+            </a>
+
+            <!-- 折叠按钮 -->
+            <button class="toggle-btn" id="toggleBtn">
+                ▾ Show Program Note
+            </button>
+
+            <!-- 折叠内容 -->
+            <div class="program-note" id="museumNote">
+                <h4>Program Note</h4>
+                <p class="note-text">
+                    (Program note coming soon...)  
+                    <br><br>
+                    A space for musical insight, structure, emotion, and cultural context.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record -->
+    <div class="card">
+        <h2>Record one piece</h2>
+
+        <input type="text" id="workInput" placeholder="Piece（eg: Brahms Clarinet Quintet）">
+        <input type="text" id="composerInput" placeholder="Composer（eg: Johannes Brahms）">
+        <input type="text" id="moodInput" placeholder="Mood">
+
+        <textarea id="noteInput" placeholder="What's your thought..."></textarea>
+
+        <button id="saveBtn">Save</button>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+        <h2>📚 My music history</h2>
+        <div id="recordList"></div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
