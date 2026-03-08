@@ -1,75 +1,159 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Classical Music MVP</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="container">
-    <h1>🎵 Classical Music MVP</h1>
-    <p class="subtitle">Tracking · Understanding · Exploring Classical Music</p>
+<!-- Header -->
+<header class="site-header">
+    <div class="header-inner">
+        <h1>Classical Music MVP</h1>
+        <p class="subtitle">Tracking · Understanding · Exploring</p>
+    </div>
+</header>
 
-    <!-- Daily Museum -->
-    <div class="card daily-museum">
-        <h2>🏛️ Daily Museum</h2>
-        <p class="museum-subtitle">A daily curated classical music experience</p>
+<div class="main-layout">
+    <!-- ===== Left / Center Column ===== -->
+    <div class="column-center">
 
-        <div class="museum-content">
-            <h3>
-                Symphony No. 5 in B-Flat Major, Op. 100  
-                <br>
-                <span class="movement">II. Allegro marcato</span>
-            </h3>
+        <!-- Daily Music — Hero Card -->
+        <div class="card daily-music-card">
+            <span class="daily-label">Today's Music</span>
 
-            <p class="composer">Sergei Prokofiev</p>
+            <div class="daily-hero">
+                <div class="daily-hero-img">
+                    <img src="YanniPressPhoto.jpg" alt="Yanni">
+                </div>
+                <div class="daily-hero-info">
+                    <h2 class="piece-title">Prelude + Nostalgia</h2>
+                    <p class="piece-composer">Yanni</p>
+                    <p class="composer-bio">Born Yiannis Chryssomallis (Nov 14, 1954, Kalamata, Greece). Greek-American composer, keyboardist &amp; producer — blending classical, jazz, soft rock, and world music into his signature instrumental style.</p>
+                </div>
+            </div>
 
-            <a 
-                class="listen-link" 
-                href="https://www.youtube.com/watch?v=SGXimgmLr0M&list=OLAK5uy_n5ioUD_p7soTaeO0cTCLdwKfx22Z9aZlM&index=2" 
-                target="_blank"
-            >
-                ▶ Listen on YouTube
-            </a>
-
-            <!-- 折叠按钮 -->
             <button class="toggle-btn" id="toggleBtn">
-                ▾ Show Program Note
+                <span class="toggle-icon" id="toggleIcon">+</span> Program Note
             </button>
 
-            <!-- 折叠内容 -->
             <div class="program-note" id="museumNote">
-                <h4>Program Note</h4>
-                <p class="note-text">
-                    (Program note coming soon...)  
-                    <br><br>
-                    A space for musical insight, structure, emotion, and cultural context.
-                </p>
+                <div class="note-section">
+                    <p class="note-text">
+                        Tonight's piece, <em>Prelude and Nostalgia</em> by Yanni, is not exactly "classical music" in the traditional sense. When people say classical music, they usually mean the Western classical tradition — from composers like Bach, Mozart, or Beethoven. Yanni's music belongs more to what we call <strong>world music</strong>, combining different musical cultures and modern orchestration.
+                    </p>
+                </div>
+
+                <div class="note-section">
+                    <h4 class="note-heading">The Music</h4>
+                    <p class="note-text">
+                        The first part, <em>Prelude</em>, features the Armenian <strong>duduk</strong> — an instrument with a warm, ancient tone that evokes something timeless and distant. The second part, <em>Nostalgia</em>, introduces a lyrical violin melody expressing memory and longing. Interestingly, Yanni first wrote this melody when he was very young.
+                    </p>
+                </div>
+
+                <div class="note-section">
+                    <h4 class="note-heading">A Broader Perspective</h4>
+                    <p class="note-text">
+                        For classically trained musicians, the first reaction to Yanni's music can be skepticism — some may feel it is too simple or "popular." Yet with time, many recognize that his strength is not about complex technique. Instead, it lies in a musical philosophy: the ability to <strong>communicate emotion directly</strong> and to bring together sounds from different cultures.
+                    </p>
+                </div>
+
+                <div class="note-section note-closing">
+                    <p class="note-text">
+                        Music ideally should not be political. Yet politics often shapes how cultures interact and how music travels across the world. Pieces like this remind us that music can cross borders more easily than people sometimes can.
+                    </p>
+                    <p class="note-text note-final">
+                        Perhaps this is why works like <em>Prelude and Nostalgia</em> still resonate today — they quietly remind us of a simple hope: peace in the world. <span class="music-note">&#9834;</span>
+                    </p>
+                </div>
             </div>
         </div>
+
+        <!-- Record -->
+        <div class="card record-card">
+            <h2>Record a Piece</h2>
+            <p class="card-subtitle">Track your listening journey</p>
+
+            <div class="form-grid">
+                <input type="text" id="workInput" placeholder="Piece (e.g. Brahms Clarinet Quintet)">
+                <input type="text" id="composerInput" placeholder="Composer (e.g. Johannes Brahms)">
+                <input type="text" id="moodInput" placeholder="Mood">
+            </div>
+
+            <textarea id="noteInput" placeholder="What's your thought..."></textarea>
+            <button id="saveBtn" class="btn-primary">Save</button>
+        </div>
+
+        <!-- History -->
+        <div class="card">
+            <h2>My Music History</h2>
+            <div id="recordList"></div>
+        </div>
+
     </div>
 
-    <!-- Record -->
-    <div class="card">
-        <h2>Record one piece</h2>
+    <!-- ===== Right Column ===== -->
+    <div class="column-right">
 
-        <input type="text" id="workInput" placeholder="Piece（eg: Brahms Clarinet Quintet）">
-        <input type="text" id="composerInput" placeholder="Composer（eg: Johannes Brahms）">
-        <input type="text" id="moodInput" placeholder="Mood">
+        <!-- What's Your Pick -->
+        <div class="card card-pick">
+            <div class="pick-badge">Community Pick</div>
+            <h2>What's Your Pick?</h2>
+            <p class="pick-desc">
+                Share a piece you love. If selected as our feature, you get <strong>one free month</strong>!
+            </p>
 
-        <textarea id="noteInput" placeholder="What's your thought..."></textarea>
+            <form id="pickForm" class="pick-form">
+                <input type="text" id="pickPiece" placeholder="Piece name" required>
+                <input type="text" id="pickComposer" placeholder="Composer" required>
+                <textarea id="pickReason" placeholder="Why do you love this piece?" required></textarea>
+                <input type="email" id="pickEmail" placeholder="Your email (for notification)">
+                <button type="submit" class="btn-submit">Submit Your Pick</button>
+            </form>
 
-        <button id="saveBtn">Save</button>
+            <div id="pickSuccess" class="pick-success" style="display:none;">
+                <span class="success-icon">&#10003;</span>
+                <p>Thank you! We'll notify you if it's selected!</p>
+            </div>
+
+            <div class="recent-picks">
+                <h4>Recent Community Picks</h4>
+                <div id="recentPicksList"></div>
+            </div>
+        </div>
+
+        <!-- Subscription -->
+        <div class="card card-subscription">
+            <div class="sub-glow"></div>
+            <h2>Subscribe</h2>
+            <p class="sub-desc">Unlock the full classical music experience.</p>
+
+            <ul class="sub-features">
+                <li>Curated &amp; personalized playlists &amp; listening guides</li>
+                <li>Composer &amp; era deep-dives — weekly subscriber podcast</li>
+                <li>Community discussion access</li>
+            </ul>
+
+            <div class="sub-pricing">
+                <span class="sub-price">$4.99</span>
+                <span class="sub-period">/month</span>
+            </div>
+
+            <button class="btn-subscribe" id="subscribeBtn">Start Free Trial</button>
+            <p class="sub-note">7-day free trial · Cancel anytime</p>
+        </div>
+
     </div>
-
-    <!-- History -->
-    <div class="card">
-        <h2>📚 My music history</h2>
-        <div id="recordList"></div>
-    </div>
-
 </div>
+
+<footer class="site-footer">
+    <p>&copy; 2026 Classical Music MVP · Made with &#9835;</p>
+</footer>
 
 <script src="app.js"></script>
 </body>
